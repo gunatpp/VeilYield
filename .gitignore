@@ -1,0 +1,12 @@
+node_modules
+.env
+.env.*
+dist
+build
+coverage
+.DS_Store
+.cache
+.github/token.txt
+.github/*.secrets
+github_accounts.csv
+project_description.txt
