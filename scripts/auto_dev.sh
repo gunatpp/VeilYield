@@ -29,16 +29,14 @@ if [[ $NUM_ACCTS -lt 4 ]]; then
   exit 1
 fi
 
-# Quotas per account (>13 each). Sum must equal total steps we will generate.
-QUOTAS=(18 16 16 16) # total 66
-TOTAL_COMMITS=0
-for q in "${QUOTAS[@]}"; do TOTAL_COMMITS=$((TOTAL_COMMITS + q)); done
+# Quotas per account (>13 each). Sum target around total edits
+QUOTAS=(18 16 16 16) # target 66
 
-# Phase steps (must reflect actual edits below)
-P1_STEPS=18  # Jun-Aug 2023
-P2_STEPS=24  # Sep-Dec 2023
-P3_STEPS=16  # Jan-Mar 2024
-P4_STEPS=8   # Apr 2024
+# Phase steps
+P1_STEPS=18
+P2_STEPS=24
+P3_STEPS=16
+P4_STEPS=8
 
 # Author usage counters
 USED=(0 0 0 0)
@@ -56,7 +54,7 @@ determine_author_idx() {
   echo 0
 }
 
-# Date generator per phase and intra-phase index
+# Date generator per phase and intra-phase index (month as string)
 format_date() {
   local phase="$1"; local idx="$2"
   local year month day hour minute second
@@ -96,7 +94,7 @@ format_date() {
       minute=$(( 13 + (idx * 3 % 40) ))
       ;;
   esac
-  printf "%04d-%02d-%02d %02d:%02d:%02d" "$year" "$month" "$day" "$hour" "$minute" "$second"
+  printf "%04d-%s-%02d %02d:%02d:%02d" "$year" "$month" "$day" "$hour" "$minute" "$second"
 }
 
 set_author() {
@@ -109,11 +107,15 @@ commit_with_env() {
   local msg="$1"; local date="$2"; local author_idx="$3"
   set_author "$author_idx"
   GIT_AUTHOR_DATE="$date" GIT_COMMITTER_DATE="$date" git add -A
+  if git diff --cached --quiet; then
+    echo "skip: no changes -> $msg" >&2
+    return 0
+  fi
   GIT_AUTHOR_DATE="$date" GIT_COMMITTER_DATE="$date" git commit -m "$msg" --no-gpg-sign
   USED[$author_idx]=$(( USED[$author_idx] + 1 ))
 }
 
-# File helpers (mac bash 3 safe)
+# File helpers
 write_file() {
   local path="$1"; shift
   mkdir -p "$(dirname "$path")"
@@ -137,16 +139,15 @@ insert_before_last_brace() {
     echo "}" >> "$tmp"
     mv "$tmp" "$path"
   else
-    # Fallback: append
     printf "%s" "$content" >> "$path"
   fi
 }
 
-# Ensure master branch
+# Ensure master branch exists and checked out
 if [[ -z "$(git rev-parse --verify HEAD 2>/dev/null || true)" ]]; then
   git checkout -b master
 else
-  git checkout -B master
+  git checkout master
 fi
 
 git config init.defaultBranch master
@@ -421,7 +422,7 @@ done
 # Print usage summary
 printf "Author usage counts:\n" >&2
 for i in $(seq 0 $((NUM_ACCTS-1))); do
-  printf " - %s: %d/%d commits\n" "${USERNAMES[$i]}" "${USED[$i]}" "${QUOTAS[$i]}" >&2
+  printf " - %s: %d commits\n" "${USERNAMES[$i]}" "${USED[$i]}" >&2
 done
 
 # Final push with gunatpp account
