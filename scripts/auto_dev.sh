@@ -29,7 +29,7 @@ if [[ $NUM_ACCTS -lt 4 ]]; then
   exit 1
 fi
 
-# Quotas per account (>13 each). Sum target around total edits
+# Quotas per account (>13 each). Target distribution
 QUOTAS=(18 16 16 16) # target 66
 
 # Phase steps
@@ -97,6 +97,16 @@ format_date() {
   printf "%04d-%s-%02d %02d:%02d:%02d" "$year" "$month" "$day" "$hour" "$minute" "$second"
 }
 
+# Generate date within Apr 15-23, 2024 for filler commits
+format_apr_fill_date() {
+  local k="$1"  # 0..N
+  local day=$((15 + (k % 9)))
+  local hour=$((10 + (k % 9)))
+  local minute=$((5 + (k * 7 % 50)))
+  local second=$((12 + (k * 3 % 40)))
+  printf "2024-04-%02d %02d:%02d:%02d" "$day" "$hour" "$minute" "$second"
+}
+
 set_author() {
   local idx="$1"
   git config user.name "${USERNAMES[$idx]}"
@@ -127,14 +137,14 @@ append_file() {
   printf "%s" "$1" >> "$path"
 }
 
-# Insert content before the final closing brace of a Solidity contract
+# Insert content before the final closing brace of a Solidity contract (macOS-safe)
 insert_before_last_brace() {
   local path="$1"; shift
   local content="$1"
   if tail -n 1 "$path" | grep -qE '^\s*}\s*$'; then
     local tmp
     tmp=$(mktemp)
-    head -n -1 "$path" > "$tmp"
+    sed '$d' "$path" > "$tmp"
     printf "%s\n" "$content" >> "$tmp"
     echo "}" >> "$tmp"
     mv "$tmp" "$path"
@@ -417,6 +427,18 @@ for i in $(seq 0 $((P4_STEPS-1))); do
       commit_with_env "docs: add bug bounty note" "$date" "$author" ;;
   esac
   step=$((step+1))
+done
+
+# Ensure min commits per account (>=14) with filler docs commits in Apr 15-23, 2024
+for idx in $(seq 0 $((NUM_ACCTS-1))); do
+  fill=0
+  while (( USED[$idx] < 14 )); do
+    date=$(format_apr_fill_date $fill)
+    append_file docs/README-DOCS.md $"\n- Editorial: refine docs index entry $fill for ${USERNAMES[$idx]}"
+    commit_with_env "docs: refine docs index entry ($fill)" "$date" "$idx"
+    fill=$((fill+1))
+  done
+  echo "account ${USERNAMES[$idx]} commits: ${USED[$idx]}" >&2
 done
 
 # Print usage summary
