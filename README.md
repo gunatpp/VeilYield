@@ -7,24 +7,3 @@ Private yield aggregation for DeFi using Fully Homomorphic Encryption (FHE).
 - Modular architecture and cross-chain ready
 
 This repository contains smart contracts, an SDK, and documentation.
-
-## Architecture
-
-- Smart Contracts: DepositContract, StrategyManager, EncryptedVault, GovernanceTreasury
-- Privacy Compute: FHE execution environment (e.g., Zama FHEVM)
-- Data & Oracles: Chainlink, Pyth
-- Frontend & SDK: React + wagmi + ethers.js; TypeScript SDK
-
-## Scope
-
-This MVP targets a single-asset, single-protocol path first (Aave), then expands.
-
-## Build & Test
-
-Install dependencies and run build/test once you add actual toolchains.
-
-```bash
-# npm install
-# npm run build
-# npm test
-```
