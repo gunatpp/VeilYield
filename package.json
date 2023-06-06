@@ -1,0 +1,13 @@
+{
+  "name": "veilyield",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "echo 'Build placeholder: install dependencies to enable'",
+    "test": "echo 'Test placeholder: install dependencies to enable'"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}
