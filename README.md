@@ -14,3 +14,7 @@ This repository contains smart contracts, an SDK, and documentation.
 - Privacy Compute: FHE execution environment (e.g., Zama FHEVM)
 - Data & Oracles: Chainlink, Pyth
 - Frontend & SDK: React + wagmi + ethers.js; TypeScript SDK
+
+## Scope
+
+This MVP targets a single-asset, single-protocol path first (Aave), then expands.
