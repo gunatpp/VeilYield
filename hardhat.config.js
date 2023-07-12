@@ -1,0 +1,1 @@
+require('fs');\nmodule.exports = {\n  solidity: {\n    version: '0.8.20',\n    settings: { optimizer: { enabled: true, runs: 200 } }\n  },\n};\n
