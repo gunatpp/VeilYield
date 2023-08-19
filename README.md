@@ -18,3 +18,13 @@ This repository contains smart contracts, an SDK, and documentation.
 ## Scope
 
 This MVP targets a single-asset, single-protocol path first (Aave), then expands.
+
+## Build & Test
+
+Install dependencies and run build/test once you add actual toolchains.
+
+```bash
+# npm install
+# npm run build
+# npm test
+```
