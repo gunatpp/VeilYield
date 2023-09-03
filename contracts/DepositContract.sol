@@ -27,4 +27,9 @@ contract DepositContract {
   function withdrawEncrypted(bytes calldata ciphertextAmount, bytes calldata metadata) external {
     emit EncryptedWithdraw(msg.sender, ciphertextAmount, metadata);
   }
+
+  event VaultSynchronized(address indexed user, bytes ciphertextDelta);
+  function syncVault(address user, bytes calldata ciphertextDelta) external {
+    emit VaultSynchronized(user, ciphertextDelta);
+  }
 }
