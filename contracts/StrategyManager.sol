@@ -30,4 +30,6 @@ contract StrategyManager {
     }
     revert("NO_STRATEGY");
   }
+
+  function strategyCount() external view returns (uint256) { return strategies.length; }
 }
