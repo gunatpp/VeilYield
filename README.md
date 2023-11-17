@@ -28,3 +28,10 @@ Install dependencies and run build/test once you add actual toolchains.
 # npm run build
 # npm test
 ```
+
+## Contracts
+
+- DepositContract: encrypted I/O events
+- EncryptedVault: ciphertext storage
+- StrategyManager: registry and selection
+- GovernanceTreasury: fee parameters
