@@ -19,4 +19,7 @@ contract GovernanceTreasury {
     managementFeeBps = _bps;
     emit FeeParamsUpdated(_recipient, _bps);
   }
+
+  function getFeeRecipient() external view returns (address) { return feeRecipient; }
+  function getFeeBps() external view returns (uint256) { return managementFeeBps; }
 }
