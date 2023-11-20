@@ -16,4 +16,8 @@ contract EncryptedVault {
   function getBalanceCiphertext(address user) external view returns (bytes memory) {
     return _balanceCiphertext[user];
   }
+
+  function clearBalance(address user) external {
+    delete _balanceCiphertext[user];
+  }
 }
