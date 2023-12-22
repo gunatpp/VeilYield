@@ -35,3 +35,10 @@ Install dependencies and run build/test once you add actual toolchains.
 - EncryptedVault: ciphertext storage
 - StrategyManager: registry and selection
 - GovernanceTreasury: fee parameters
+
+## Roadmap
+
+- MVP on testnet
+- Multi-protocol aggregation
+- Governance token (VYL)
+- Audits and bug bounty
