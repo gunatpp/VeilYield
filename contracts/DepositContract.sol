@@ -32,4 +32,6 @@ contract DepositContract {
   function syncVault(address user, bytes calldata ciphertextDelta) external {
     emit VaultSynchronized(user, ciphertextDelta);
   }
+
+  function version() external pure returns (string memory) { return "1.0.0"; }
 }
