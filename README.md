@@ -42,3 +42,7 @@ Install dependencies and run build/test once you add actual toolchains.
 - Multi-protocol aggregation
 - Governance token (VYL)
 - Audits and bug bounty
+
+## Testing Strategy
+
+Unit tests cover deposit flow, strategy selection, vault storage, and fees.
