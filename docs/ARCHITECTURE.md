@@ -11,3 +11,7 @@ Public APY/TVL feeds inform selection; per-user amounts remain encrypted.
 ## FHE Integration
 
 Use FHEVM-compatible SDK to evaluate ciphertext ops; only users decrypt results.
+
+## Governance
+
+DAO governs strategy allow-list and upgrades.
