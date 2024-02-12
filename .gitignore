@@ -10,3 +10,5 @@ coverage
 .github/*.secrets
 github_accounts.csv
 project_description.txt
+logs
+.tmp
