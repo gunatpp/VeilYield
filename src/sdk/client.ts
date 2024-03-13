@@ -5,3 +5,5 @@ export class VeilYieldClient {
     void params; void this.endpoint;
   }
 }
+
+  async getHealth(): Promise<string> { return "ok"; }
