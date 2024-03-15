@@ -46,3 +46,10 @@ Install dependencies and run build/test once you add actual toolchains.
 ## Testing Strategy
 
 Unit tests cover deposit flow, strategy selection, vault storage, and fees.
+
+## SDK Usage
+
+```ts
+import { VeilYieldClient } from "./src/sdk";
+const client = new VeilYieldClient("http://localhost");
+```
