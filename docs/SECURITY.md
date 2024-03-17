@@ -5,3 +5,5 @@
 - Strict handling of ciphertexts to avoid metadata leakage.
 
 - Encrypt-only workflows; no plaintext on-chain.
+
+- Perform external security audit before mainnet.
