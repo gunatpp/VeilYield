@@ -53,3 +53,7 @@ Unit tests cover deposit flow, strategy selection, vault storage, and fees.
 import { VeilYieldClient } from "./src/sdk";
 const client = new VeilYieldClient("http://localhost");
 ```
+
+## License
+
+MIT
