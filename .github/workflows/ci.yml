@@ -12,3 +12,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: echo "Install toolchains before enabling CI"
+
+  # Enable real build when toolchains are installed
