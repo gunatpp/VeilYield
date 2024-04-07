@@ -57,3 +57,7 @@ const client = new VeilYieldClient("http://localhost");
 ## License
 
 MIT
+
+## Acknowledgements
+
+Inspired by privacy-preserving compute and DeFi research.
