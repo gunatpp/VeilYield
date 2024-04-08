@@ -7,3 +7,5 @@
 - Encrypt-only workflows; no plaintext on-chain.
 
 - Perform external security audit before mainnet.
+
+- Bug bounty to be launched pre-mainnet.
