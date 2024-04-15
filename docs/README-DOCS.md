@@ -5,3 +5,4 @@
 - API.md
 - DEPLOYMENT.md
 - GOVERNANCE.md
+\n- Editorial: refine docs index entry 0 for gunatpp
